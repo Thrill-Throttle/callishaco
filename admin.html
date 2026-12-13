@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151311">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website admin — Callisha Co.</title>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html"><img src="assets/logo.webp" alt=""><span>Callisha Co.<small>WEBSITE ADMIN</small></span></a>
+    <div class="admin-header-actions"><a class="admin-link" href="index.html">View website ↗</a><button class="admin-link admin-hidden" id="logout-button" type="button">Sign out</button></div>
+  </header>
+  <main>
+    <section class="login-wrap" id="login-view">
+      <div class="login-card">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Callisha Co. admin</p>
+        <h1 id="login-title">Welcome back.</h1>
+        <p id="login-intro">Sign in with your username or email address and password.</p>
+        <div class="security-note">This static website saves its admin account, project images, and messages only in this browser. This is not secure authentication, does not create server folders, and visitors on other devices will not see your changes. A hosted backend is needed for a live multi-device admin system.</div>
+        <form class="login-form" id="login-form">
+          <div class="admin-field"><label id="login-identity-label" for="login-identity">Username or email</label><input id="login-identity" type="text" autocomplete="username" maxlength="254" required></div>
+          <div class="admin-field admin-hidden" id="setup-email-field"><label for="setup-email">Email address</label><input id="setup-email" type="email" autocomplete="email" maxlength="254"></div>
+          <div class="admin-field"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+          <div class="admin-field admin-hidden" id="confirm-field"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8"></div>
+          <button class="admin-button" id="login-submit" type="submit">Sign in</button>
+        </form>
+        <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="admin-shell admin-hidden" id="dashboard">
+      <div class="admin-heading"><div><div class="section-kicker">Your little corner of the internet</div><h1>Website controls</h1><p>Changes are saved in this browser only.</p></div></div>
+      <div class="security-note">Browser-only storage: projects, uploaded images, and contact messages are saved on this device only. This login does not protect a deployed website. Use a server-backed admin system to share updates with visitors and receive messages from other devices.</div>
+      <div class="admin-layout">
+        <nav class="admin-tabs" aria-label="Admin sections"><button class="admin-tab active" type="button" data-tab="projects-panel">Projects</button><button class="admin-tab" type="button" data-tab="tickets-panel">Contact inbox <span id="ticket-count"></span></button><button class="admin-tab" type="button" data-tab="settings-panel">Website details</button></nav>
+        <div class="admin-content">
+          <section class="admin-panel" id="projects-panel">
+            <h2>Project management</h2><p>Projects are numbered automatically. Upload a photo and it will appear in the website gallery.</p>
+            <form id="project-form">
+              <input id="project-id" type="hidden">
+              <div class="admin-form-grid">
+                <div class="admin-field"><label for="project-name">Project label</label><input id="project-name" readonly></div>
+                <div class="admin-field"><label for="project-image">Project photo</label><input id="project-image" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+                <div class="admin-field full"><label for="project-description">Description</label><textarea id="project-description" maxlength="180" required placeholder="Tell visitors about this project"></textarea></div>
+              </div>
+              <div class="admin-actions"><button class="admin-button" id="project-save" type="submit">Add project</button><button class="admin-button secondary admin-hidden" id="project-cancel" type="button">Cancel edit</button></div>
+              <p class="admin-message" id="project-message" role="status" aria-live="polite"></p>
+            </form>
+            <div class="product-list" id="project-list"></div>
+          </section>
+          <section class="admin-panel admin-hidden" id="tickets-panel">
+            <h2>Contact inbox</h2><p>Messages submitted through the contact form on this device appear here.</p>
+            <p class="admin-message" id="ticket-message" role="status" aria-live="polite"></p>
+            <div class="ticket-list" id="ticket-list"></div>
+          </section>
+          <section class="admin-panel admin-hidden" id="settings-panel">
+            <h2>Website details</h2><p>Update the short introduction, location, and Instagram account shown around your website.</p>
+            <form id="settings-form">
+              <div class="admin-form-grid">
+                <div class="admin-field full"><label for="setting-tagline">Homepage introduction</label><textarea id="setting-tagline" maxlength="180" required></textarea></div>
+                <div class="admin-field"><label for="setting-location">Location</label><input id="setting-location" maxlength="50" required></div>
+                <div class="admin-field"><label for="setting-instagram">Instagram username</label><input id="setting-instagram" maxlength="30" pattern="[A-Za-z0-9._]+" required></div>
+              </div>
+              <div class="admin-actions"><button class="admin-button" type="submit">Save website details</button></div>
+              <p class="admin-message" id="settings-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
